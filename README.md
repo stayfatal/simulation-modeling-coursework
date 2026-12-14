@@ -55,3 +55,9 @@ docker compose run --rm research python /work/experiments/compare.py
 ```
 
 Скрипт записывает `comparison.csv` и `comparison.json` в `results/`. Коэффициенты будут рассчитаны по данным первой серии и могут отличаться от значений, сохранённых в альтернативной модели.
+
+Для контрольной проверки модели (детерминированные случаи и повторяемость) выполните:
+
+```sh
+docker compose run --build --rm --no-deps research python /work/experiments/check_model.py
+```
