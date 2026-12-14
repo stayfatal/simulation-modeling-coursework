@@ -44,3 +44,14 @@ docker compose run --build --rm research python research_calibrated.py --model-o
 ```
 
 Эта команда перезаписывает модельные результаты в `results/`. Для сравнения сохраните предыдущие результаты отдельно.
+
+Для воспроизведения подбора поправки сохраните результаты первой серии, затем выполните независимый нагрузочный тест и сравнение:
+
+```sh
+cp results/service_times.csv results/calibration_service.csv
+cp results/load_test.csv results/calibration_load.csv
+docker compose run --build --rm -e RESULTS_DIR=/work/results -e PYTHONPATH=/work/experiment research python -c 'import bench; bench.exp_load([1,2,4,8], 8, 2, 7319)'
+docker compose run --rm research python /work/experiments/compare.py
+```
+
+Скрипт записывает `comparison.csv` и `comparison.json` в `results/`. Коэффициенты будут рассчитаны по данным первой серии и могут отличаться от значений, сохранённых в альтернативной модели.
